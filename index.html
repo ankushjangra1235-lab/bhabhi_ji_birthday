@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Bhabhi Ji 🎂</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- PAGE DOTS -->
+  <div class="page-dots" id="pageDots"></div>
+
+  <!-- PREV / NEXT BUTTONS -->
+  <button class="nav-arrow prev-arrow" id="prevBtn" onclick="changePage(-1)">
+    <i class="fas fa-chevron-left"></i>
+  </button>
+  <button class="nav-arrow next-arrow" id="nextBtn" onclick="changePage(1)">
+    <i class="fas fa-chevron-right"></i>
+  </button>
+
+  <!-- ===================== PAGES ===================== -->
+  <div class="pages-wrapper" id="pagesWrapper">
+
+    <!-- PAGE 1 : HERO -->
+    <div class="page" id="page-1">
+      <div class="hearts-bg" id="heartsContainer"></div>
+      <div class="p1-content">
+        <div class="p1-badge animate-pop">🌸 A Special Day 🌸</div>
+        <h1 class="p1-title">
+          <span class="t-line1">Happy Birthday</span>
+          <span class="t-line2">Bhabhi Ji 💖</span>
+        </h1>
+        <p class="p1-sub">Wishing you a day as magical as you are ✨</p>
+        <div class="p1-date">🗓️ May 16, 2026</div>
+        <button class="cta-btn" onclick="changePage(1)">
+          Begin the Celebration <i class="fas fa-heart"></i>
+        </button>
+      </div>
+      <div class="p1-cake">
+        <img src="birthday_cake.jpg" alt="Birthday Cake" class="cake-img" />
+        <div class="cake-glow"></div>
+      </div>
+    </div>
+
+    <!-- PAGE 2 : COUNTDOWN -->
+    <div class="page" id="page-2">
+      <div class="page-inner center-content">
+        <div class="section-badge">🇮🇳 India Standard Time</div>
+        <h2 class="page-title gold">Your Special Moment</h2>
+        <div class="ist-clock" id="istClock">--:--:-- --</div>
+        <p class="ist-label">🕐 Live IST (UTC+5:30)</p>
+        <p class="page-sub" id="countdownLabel">Time until your Birthday 🎂</p>
+        <div class="countdown-wrapper">
+          <div class="count-box"><span class="count-num" id="days">00</span><span class="count-label">Days</span></div>
+          <div class="count-sep">:</div>
+          <div class="count-box"><span class="count-num" id="hours">00</span><span class="count-label">Hours</span></div>
+          <div class="count-sep">:</div>
+          <div class="count-box"><span class="count-num" id="minutes">00</span><span class="count-label">Minutes</span></div>
+          <div class="count-sep">:</div>
+          <div class="count-box"><span class="count-num" id="seconds">00</span><span class="count-label">Seconds</span></div>
+        </div>
+        <p class="countdown-msg" id="countdownMsg">Celebrating every second of your wonderful life! 💫</p>
+        <button class="cta-btn" onclick="changePage(1)">See My Wishes <i class="fas fa-arrow-right"></i></button>
+      </div>
+    </div>
+
+    <!-- PAGE 3 : WISHES -->
+    <div class="page" id="page-3">
+      <div class="page-inner">
+        <div class="section-badge">💐 From the Heart</div>
+        <h2 class="page-title">Birthday Wishes</h2>
+        <div class="wishes-carousel" id="wishesCarousel">
+          <div class="wish-slide active">
+            <div class="wish-emoji">🌹</div>
+            <h3>Love & Joy</h3>
+            <p>May your birthday bloom with love, your heart be filled with joy, and every moment bring happiness that never fades.</p>
+          </div>
+          <div class="wish-slide">
+            <div class="wish-emoji">🌟</div>
+            <h3>You Are Amazing</h3>
+            <p>Bhabhi Ji, you light up every room you enter. Your kindness, grace, and smile make the world a better place. Happy Birthday! 🎂</p>
+          </div>
+          <div class="wish-slide">
+            <div class="wish-emoji">🦋</div>
+            <h3>Dreams Come True</h3>
+            <p>May this year bring all your dreams to reality, every wish granted, and every smile doubled with beautiful memories.</p>
+          </div>
+          <div class="wish-slide">
+            <div class="wish-emoji">💫</div>
+            <h3>Health & Prosperity</h3>
+            <p>Wishing you the best health, great success, and a life full of blessings on this special birthday and always.</p>
+          </div>
+          <div class="wish-slide">
+            <div class="wish-emoji">🌈</div>
+            <h3>Forever Blessed</h3>
+            <p>May God always shower His choicest blessings upon you, keep you safe, happy and smiling through every season of life.</p>
+          </div>
+        </div>
+        <div class="wish-nav">
+          <button class="wish-dot-btn active" onclick="goWish(0)"></button>
+          <button class="wish-dot-btn" onclick="goWish(1)"></button>
+          <button class="wish-dot-btn" onclick="goWish(2)"></button>
+          <button class="wish-dot-btn" onclick="goWish(3)"></button>
+          <button class="wish-dot-btn" onclick="goWish(4)"></button>
+        </div>
+        <button class="cta-btn" onclick="changePage(1)">Next <i class="fas fa-arrow-right"></i></button>
+      </div>
+    </div>
+
+    <!-- PAGE 4 : ROSES -->
+    <div class="page" id="page-4">
+      <div class="roses-layout">
+        <img src="roses_bouquet.png" alt="Roses" class="roses-img" />
+        <div class="roses-text">
+          <div class="section-badge">🌹 A Bouquet of Love</div>
+          <h2 class="page-title">For You, Bhabhi Ji</h2>
+          <p>Just like these roses — beautiful, graceful, and full of life — so are you. Every petal represents a wish, every thorn a challenge you've overcome with a smile.</p>
+          <blockquote>"A woman who has a flower in her heart spreads beauty everywhere she goes." 🌸</blockquote>
+          <button class="cta-btn" onclick="changePage(1)">Continue <i class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 5 : GALLERY -->
+    <div class="page" id="page-5">
+      <div class="page-inner">
+        <div class="section-badge">📸 Precious Memories</div>
+        <h2 class="page-title">Photo Gallery</h2>
+        <p class="page-sub">Beautiful moments we cherish forever 💖</p>
+        <div class="masonry-gallery">
+          <div class="masonry-item" onclick="openLightbox(0)">
+            <img src="bhiaya8.jpeg" alt="Beautiful Bride" />
+            <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+          </div>
+          <div class="masonry-item" onclick="openLightbox(1)">
+            <img src="IMG-20251112-WA0024.jpg" alt="Wedding Memory" />
+            <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+          </div>
+          <div class="masonry-item" onclick="openLightbox(2)">
+            <img src="IMG_20251113_000112.jpg" alt="Wedding Memory" />
+            <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+          </div>
+          <div class="masonry-item" onclick="openLightbox(3)">
+            <img src="IMG_20251113_105838.jpg" alt="Wedding Memory" />
+            <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+          </div>
+          <div class="masonry-item" onclick="openLightbox(4)">
+            <img src="IMG_20251114_123328.jpg" alt="Wedding Memory" />
+            <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+          </div>
+          <div class="masonry-item" onclick="openLightbox(5)">
+            <img src="Snapchat-1565913138.jpg" alt="Wedding Memory" />
+            <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+          </div>
+        </div>
+        <button class="cta-btn mt-1" onclick="changePage(1)">Next <i class="fas fa-arrow-right"></i></button>
+      </div>
+    </div>
+
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox">
+      <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+      <img src="" alt="Wedding Memory" id="lightboxImg" />
+    </div>
+
+
+
+    <!-- PAGE 6 : MESSAGE -->
+    <div class="page" id="page-6">
+      <div class="page-inner center-content">
+        <div class="section-badge">💌 Personal Message</div>
+        <h2 class="page-title">A Letter For You</h2>
+        <div class="letter-card">
+          <div class="letter-header">🌸 Dear Bhabhi Ji 🌸</div>
+          <div class="letter-body">
+            <p>On this beautiful day, I want you to know how much you mean to everyone around you. Your laughter is contagious, your love is unconditional, and your presence makes our family complete.</p>
+            <p>You are not just a bhabhi — you are a friend, a guide, and an inspiration. Every day with you is a blessing, and today, we celebrate YOU.</p>
+            <p>May this year be the most beautiful chapter of your life, filled with adventures, achievements, and an abundance of love. 💖</p>
+            <p class="letter-sign">With all my love,<br/><strong>Your family, always 💕</strong></p>
+          </div>
+        </div>
+        <button class="cta-btn" onclick="changePage(1)">Make a Wish! <i class="fas fa-arrow-right"></i></button>
+      </div>
+    </div>
+
+    <!-- PAGE 7 : CANDLE GAME -->
+    <div class="page" id="page-7">
+      <div class="page-inner center-content">
+        <div class="section-badge">🕯️ Make a Wish</div>
+        <h2 class="page-title">Blow Out the Candles!</h2>
+        <p class="page-sub">Click the button and make a wish for Bhabhi Ji 🎂</p>
+        <div class="candles-container">
+          <div class="cake-base">
+            <div class="candles-row" id="candlesRow">
+              <div class="candle-wrap"><div class="candle"><div class="flame" id="f1"></div></div></div>
+              <div class="candle-wrap"><div class="candle"><div class="flame" id="f2"></div></div></div>
+              <div class="candle-wrap"><div class="candle"><div class="flame" id="f3"></div></div></div>
+              <div class="candle-wrap"><div class="candle"><div class="flame" id="f4"></div></div></div>
+              <div class="candle-wrap"><div class="candle"><div class="flame" id="f5"></div></div></div>
+            </div>
+            <div class="cake-top"></div>
+            <div class="cake-middle"></div>
+            <div class="cake-bottom"></div>
+          </div>
+        </div>
+        <button class="cta-btn blow" id="blowBtn" onclick="blowCandles()">
+          <i class="fas fa-wind"></i> Blow Candles!
+        </button>
+        <div class="wish-granted" id="wishGranted" style="display:none;">
+          <div>🌟 Wish Granted! 🌟</div>
+          <p>May all your dreams come true, Bhabhi Ji! 💖</p>
+          <button class="cta-btn" onclick="changePage(1)">Final Surprise! <i class="fas fa-gift"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 8 : FINALE -->
+    <div class="page" id="page-8">
+      <canvas id="fireworksCanvas"></canvas>
+      <div class="page-inner center-content finale-content">
+        <div class="finale-emoji">🎆</div>
+        <h2 class="finale-title">Happy Birthday<br/>Bhabhi Ji!</h2>
+        <p class="finale-sub">You are loved more than words can ever say 💖</p>
+        <div class="finale-emojis">💖 🌸 💫 🌹 ✨ 🎂 🦋 🌈</div>
+        <button class="cta-btn glow" onclick="launchFireworks()">
+          🎆 Launch Fireworks!
+        </button>
+        <button class="cta-btn outline mt-1" onclick="goHome()">
+          🏠 Back to Start
+        </button>
+      </div>
+    </div>
+
+  </div><!-- end pages-wrapper -->
+
+  <!-- MUSIC PLAYER -->
+  <div class="music-player" id="musicPlayer">
+    <div class="music-icon" id="musicToggle" onclick="toggleMusic()">
+      <i class="fas fa-music" id="musicIcon"></i>
+    </div>
+    <audio id="bgMusic" loop></audio>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
